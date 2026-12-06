@@ -115,7 +115,7 @@ qemu-system-x86_64 -boot c -m 2048M -kernel ~/Linux-kernel/linux/arch/x86/boot/b
 qemu-system-x86_64 -boot c -m 2048M -kernel ~/Linux-kernel/linux/arch/x86/boot/bzImage -hda ~/Linux-kernel/buildroot-2026.08.2/output/images/rootfs.ext4 -append "root=/dev/sda rw console=ttyS0,115200 nokaslr" -serial mon:stdio -display none -nic user,hostfwd=tcp::10022-:22
 
 
-## 移除dropbear组件(否则ssh登录10022的时候依然需要root的密码，因为openssh启动失败了)
+## 移除dropbear组件
 
 完成上述工作后，qemu启动后可以进入系统，但是通过ssh root@localhost -p 10022命令登录总是提示输入root密码，而我root已经设置免密登录了，后来才发现是在make menuconfig中dropbear和openssh都选择了，导致dropbear启动后openssh无法启动，去掉dropbear就好了。
 
